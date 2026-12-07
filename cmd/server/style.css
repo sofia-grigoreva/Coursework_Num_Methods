@@ -39,11 +39,13 @@ a:visited {
 }
 
 .pdf-export {
+  display: inline-block;
   padding: 0.45rem 0.8rem;
   border: 1px solid #808080;
   color: #000;
   background: #fff;
   font: inherit;
+  text-decoration: none;
   cursor: pointer;
 }
 

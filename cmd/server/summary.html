@@ -20,7 +20,7 @@
 <tbody>
   {{range .}}
   <tr>
-    <th scope="row">{{.Name}}, {{.Unit}}</th>
+    <th scope="row">{{.Label}}</th>
     {{template "statValues" .}}
   </tr>
   {{end}}
@@ -37,7 +37,7 @@
 <body class="summary-page">
   <main>
     <h1>Оценка производительности численных методов в задаче ориентации монокулярной камеры</h1>
-    <button class="pdf-export print-hide" type="button" onclick="window.print()">Сохранить PDF</button>
+    <a class="pdf-export print-hide" href="/summary.pdf" download>Сохранить PDF</a>
     <section aria-labelledby="main-results">
       <h2 id="main-results">Основные результаты</h2>
       {{range .Variants}}

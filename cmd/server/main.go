@@ -18,16 +18,23 @@ import (
 	"path"
 	"regexp"
 	"slices"
+	"sync"
+	"time"
 )
 
 //go:embed summary.html image.html style.css
 var assets embed.FS
 
 const address = "127.0.0.1:8080"
+const summaryPDFName = "results.pdf"
 
 type row struct {
 	Name, Unit             string
 	Mean, Median, Min, Max *float64
+}
+
+func (r row) Label() string {
+	return r.Name + ", " + r.Unit
 }
 
 type variant struct {
@@ -313,8 +320,14 @@ func servePicture(w http.ResponseWriter, r *http.Request, root *os.Root, name, m
 
 func routes(root *os.Root, report summary, views *template.Template, css []byte) *http.ServeMux {
 	mux := http.NewServeMux()
+	pdf := sync.OnceValue(func() []byte { return summaryPDF(report) })
 	mux.HandleFunc("GET /{$}", func(w http.ResponseWriter, r *http.Request) {
 		render(w, views, "summary.html", report)
+	})
+	mux.HandleFunc("GET /summary.pdf", func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "application/pdf")
+		w.Header().Set("Content-Disposition", `attachment; filename="`+summaryPDFName+`"`)
+		http.ServeContent(w, r, summaryPDFName, time.Time{}, bytes.NewReader(pdf()))
 	})
 	mux.HandleFunc("GET /images/{imageId}", func(w http.ResponseWriter, r *http.Request) {
 		id := r.PathValue("imageId")
