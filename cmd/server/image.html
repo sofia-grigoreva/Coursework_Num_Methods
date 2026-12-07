@@ -1,0 +1,69 @@
+{{define "picture"}}
+<figure>
+  {{if .Problem}}<p>{{.Problem}}</p>{{else}}
+  <img src="{{.URL}}" alt="{{.Label}}" width="640" height="480" loading="lazy">
+  {{end}}
+  <figcaption>{{.Label}}</figcaption>
+</figure>
+{{end}}
+{{define "matrix"}}
+<table class="matrix">
+  <tbody>
+    {{range .}}
+    <tr>{{range .}}<td>{{scalar .}}</td>{{end}}</tr>
+    {{end}}
+  </tbody>
+</table>
+{{end}}
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{.ID}} — Результаты</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main>
+    <a href="/">На главную</a>
+    <h1>{{.ID}}</h1>
+    {{range .Variants}}
+    <section>
+      <h2>{{.Name}}</h2>
+      <div class="image-grid">
+        {{range .Pictures}}{{template "picture" .}}{{end}}
+      </div>
+      {{if .Status}}<p>{{.Status}}</p>{{else}}
+      <div class="table-scroll">
+        <table>
+          <tbody>
+            {{range .Timing}}<tr><th scope="row">{{.Label}}</th><td>{{number .Value}}</td></tr>{{end}}
+            {{range .Errors}}<tr><th scope="row">{{.Label}}</th><td>{{number .Value}}</td></tr>{{end}}
+          </tbody>
+        </table>
+      </div>
+      <div class="matrix-grid">
+        <div><h3>Матрица поворота</h3>{{template "matrix" .Metrics.RHat}}</div>
+        <div><h3>Эталонная матрица</h3>{{template "matrix" .Metrics.RStar}}</div>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr><th scope="col">Точки схода</th><th scope="col">u</th><th scope="col">v</th><th scope="col">w</th></tr>
+          </thead>
+          <tbody>
+            {{range .Metrics.VanishingPoints.Preliminary}}
+            <tr><th scope="row">Предварительная</th>{{range .}}<td>{{scalar .}}</td>{{end}}</tr>
+            {{end}}
+            {{range .Metrics.VanishingPoints.Refined}}
+            <tr><th scope="row">Уточнённая</th>{{range .}}<td>{{scalar .}}</td>{{end}}</tr>
+            {{end}}
+          </tbody>
+        </table>
+      </div>
+      {{end}}
+    </section>
+    {{end}}
+  </main>
+</body>
+</html>

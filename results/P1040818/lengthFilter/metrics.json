@@ -1,0 +1,9 @@
+{
+  "status": "orientationUnavailable",
+  "reason": "ни одна пара направлений не прошла проверку ортогональности",
+  "availableImages": [
+    "segments.png",
+    "groups.png",
+    "vanishingPoints.png"
+  ]
+}

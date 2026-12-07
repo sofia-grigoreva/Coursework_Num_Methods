@@ -1,0 +1,94 @@
+{{define "statHeaders"}}
+<th scope="col">Среднее арифметическое</th>
+<th scope="col">Медиана</th>
+<th scope="col">Минимум</th>
+<th scope="col">Максимум</th>
+{{end}}
+{{define "statValues"}}
+<td>{{number .Mean}}</td>
+<td>{{number .Median}}</td>
+<td>{{number .Min}}</td>
+<td>{{number .Max}}</td>
+{{end}}
+{{define "methodRows"}}
+<thead>
+  <tr>
+    <th scope="col">Показатель</th>
+    {{template "statHeaders"}}
+  </tr>
+</thead>
+<tbody>
+  {{range .}}
+  <tr>
+    <th scope="row">{{.Name}}, {{.Unit}}</th>
+    {{template "statValues" .}}
+  </tr>
+  {{end}}
+</tbody>
+{{end}}
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Оценка производительности численных методов в задаче ориентации монокулярной камеры</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body class="summary-page">
+  <main>
+    <h1>Оценка производительности численных методов в задаче ориентации монокулярной камеры</h1>
+    <button class="pdf-export print-hide" type="button" onclick="window.print()">Сохранить PDF</button>
+    <section aria-labelledby="main-results">
+      <h2 id="main-results">Основные результаты</h2>
+      {{range .Variants}}
+      <div class="method-results table-scroll">
+        <h3>{{.Name}}</h3>
+        <table class="summary-table" aria-label="{{.Name}}: основные показатели">
+          {{template "methodRows" .PrimaryRows}}
+        </table>
+      </div>
+      {{end}}
+    </section>
+    <section aria-labelledby="comparison">
+      <h2 id="comparison">Сравнение методов</h2>
+      <div class="table-scroll">
+        <table class="comparison-table" aria-labelledby="comparison">
+          <thead>
+            <tr>
+              <th scope="col">Метод</th>
+              {{range (index .Variants 0).PrimaryRows}}
+              <th scope="col">{{.Name}} (среднее), {{.Unit}}</th>
+              {{end}}
+            </tr>
+          </thead>
+          <tbody>
+            {{range .Variants}}
+            <tr>
+              <th scope="row">{{.Name}}</th>
+              {{range .PrimaryRows}}<td>{{number .Mean}}</td>{{end}}
+            </tr>
+            {{end}}
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section aria-labelledby="detailed-results">
+      <h2 id="detailed-results">Подробные результаты</h2>
+      {{range .Variants}}
+      <div class="method-results table-scroll">
+        <h3>{{.Name}}</h3>
+        <table class="summary-table" aria-label="{{.Name}}: остальные показатели">
+          {{template "methodRows" .DetailRows}}
+        </table>
+      </div>
+      {{end}}
+    </section>
+    <section class="print-hide" aria-labelledby="image-results">
+      <h2 id="image-results">Результаты по отдельным изображениям</h2>
+      <nav class="frame-links" aria-labelledby="image-results">
+        {{range .ImageIDs}}<a href="/images/{{.}}">{{.}}</a>{{end}}
+      </nav>
+    </section>
+  </main>
+</body>
+</html>
