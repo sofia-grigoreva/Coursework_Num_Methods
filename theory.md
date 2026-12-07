@@ -311,7 +311,7 @@ $$
 и модуль градиента $w$:
 
 $$
-\phi=\operatorname{atan2}(g_x,-g_y), \qquad w=\sqrt{g_x^2+g_y^2}
+\phi=\mathrm{atan2}(g_x,-g_y), \qquad w=\sqrt{g_x^2+g_y^2}
 $$
 
 Модуль градиента характеризует величину изменения яркости.
@@ -366,7 +366,7 @@ $$
 области:
 
 $$
-\phi_B=\operatorname{atan2}\left( \sum_{p\in B}\sin\phi_p, \sum_{p\in B}\cos\phi_p \right)
+\phi_B=\mathrm{atan2}\left( \sum_{p\in B}\sin\phi_p, \sum_{p\in B}\cos\phi_p \right)
 $$
 
 Продолжим этот процесс до тех пор, пока к области $B$ нельзя будет добавить новые пиксели.
@@ -498,7 +498,7 @@ $$
 $h_i=(h_{i1},h_{i2})^\top$ и $t_i=(t_{i1},t_{i2})^\top$:
 
 $$
-\theta_i(v)=\operatorname{atan2}\left( |h_{i1}t_{i2}-h_{i2}t_{i1}|, |h_i^\top t_i| \right), \qquad 0\leq\theta_i\leq\frac{\pi}{2}
+\theta_i(v)=\mathrm{atan2}\left( |h_{i1}t_{i2}-h_{i2}t_{i1}|, |h_i^\top t_i| \right), \qquad 0\leq\theta_i\leq\frac{\pi}{2}
 $$
 
 Если $t_i=0$, угол не определён, поэтому данный сегмент
@@ -555,14 +555,15 @@ $$
 необходимое число итераций:
 
 $$
-k_{\mathrm{req}}= \left\lceil \frac{\ln(1-p)}{\ln(1-r^2)} \right\rceil, \qquad 0<r,p<1
+k_{\mathrm{req}}=\left\lceil\frac{\ln(1-p)}{\ln(1-r^2)}\right\rceil,
+\qquad r,p\in(0,1)
 $$
 
 Поскольку доля СЛ, принадлежащих искомой группе, заранее
 неизвестна, будем пересчитывать значения $r$ и
 $k_{\mathrm{req}}$ при каждом увеличении наибольшей
 поддержки. Для каждого прохода зададим верхнюю границу $k_{\max}$.
-Пока $r=0$, используем эту границу. При $0<r<1$ текущий предел
+Пока $r=0$, используем эту границу. При $r\in(0,1)$ текущий предел
 равен $\min(k_{\mathrm{req}},k_{\max})$. Когда число выполненных
 проб достигнет этого предела или лучшая гипотеза получит поддержку
 всех сегментов ($r=1$), завершим проход. Этот порядок действует
@@ -820,7 +821,7 @@ $$
 
 $$
 D=U_D\Sigma_DV_D^\top, \qquad
-\Sigma_D=\operatorname{diag}(\sigma_1,\sigma_2,\sigma_3), \qquad
+\Sigma_D=\mathrm{diag}(\sigma_1,\sigma_2,\sigma_3), \qquad
 \sigma_1\geq\sigma_2\geq\sigma_3\geq0
 $$
 
@@ -828,21 +829,21 @@ $$
 $Q^\top Q=I_3$:
 
 $$
-\|D-Q\|_F^2=\operatorname{tr}((D-Q)^\top(D-Q))=\operatorname{tr}(D^\top D)+\operatorname{tr}(Q^\top Q)-2\operatorname{tr}(Q^\top D)=\|D\|_F^2+3-2\operatorname{tr}(Q^\top D)
+\|D-Q\|_F^2=\mathrm{tr}((D-Q)^\top(D-Q))=\mathrm{tr}(D^\top D)+\mathrm{tr}(Q^\top Q)-2\mathrm{tr}(Q^\top D)=\|D\|_F^2+3-2\mathrm{tr}(Q^\top D)
 $$
 
 Поскольку первые два слагаемых не зависят от матрицы $Q$,
 получим эквивалентную задачу максимизации:
 
 $$
-\widehat{R}= \underset{Q\in SO(3)}{\arg\max}\, \operatorname{tr}(Q^\top D)
+\widehat{R}= \underset{Q\in SO(3)}{\arg\max}\, \mathrm{tr}(Q^\top D)
 $$
 
 Подставим сингулярное разложение матрицы $D$ и обозначим
 ортогональную матрицу $V_D^\top Q^\top U_D$ через $A$:
 
 $$
-\operatorname{tr}(Q^\top D)=\operatorname{tr}(Q^\top U_D\Sigma_DV_D^\top)=\operatorname{tr}(V_D^\top Q^\top U_D\Sigma_D)=\operatorname{tr}(A\Sigma_D)=\sum_{i=1}^{3}a_{ii}\sigma_i
+\mathrm{tr}(Q^\top D)=\mathrm{tr}(Q^\top U_D\Sigma_DV_D^\top)=\mathrm{tr}(V_D^\top Q^\top U_D\Sigma_D)=\mathrm{tr}(A\Sigma_D)=\sum_{i=1}^{3}a_{ii}\sigma_i
 $$
 
 где $a_{ii}$ - диагональные элементы матрицы $A$,
@@ -939,7 +940,7 @@ $$
 $$
 \delta_R=\frac{180^\circ}{\pi}
 \min_{G\in\mathcal{G}}
-\arccos\left(\frac{\operatorname{tr}(Q_G)-1}{2}\right)
+\arccos\left(\frac{\mathrm{tr}(Q_G)-1}{2}\right)
 $$
 
 Относительную угловую погрешность определим по отношению к максимальному углу пространственного поворота:
